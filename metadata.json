@@ -1,0 +1,6 @@
+{
+  "name": "UNEEDWILL",
+  "description": "Malaysian Digital Will & Estate Planning platform with guided estate drafting, live legal document preview, and Wills Act 1959 execution guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
