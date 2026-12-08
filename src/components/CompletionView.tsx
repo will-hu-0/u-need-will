@@ -73,13 +73,13 @@ export function CompletionView({
 <meta charset="UTF-8" />
 <title>UNEEDWILL - ${order.orderRef}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; max-width: 720px; margin: 40px auto; padding: 0 24px; line-height: 1.6; }
-  h1 { font-size: 20px; border-bottom: 2px solid #0f172a; padding-bottom: 10px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #171717; max-width: 720px; margin: 40px auto; padding: 0 24px; line-height: 1.6; }
+  h1 { font-size: 20px; border-bottom: 2px solid #9c7419; padding-bottom: 10px; }
   h2 { font-size: 14px; margin-top: 24px; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-  th { background: #f8fafc; }
-  .stamp { margin-top: 24px; padding: 12px; border: 1px solid #d97706; background: #fffbeb; font-size: 12px; }
+  th, td { border: 1px solid #e7e7e7; padding: 8px 10px; text-align: left; }
+  th { background: #f4f6f8; }
+  .stamp { margin-top: 24px; padding: 12px; border: 1px solid #eedfb6; background: #fbf6e9; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -122,44 +122,44 @@ export function CompletionView({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 space-y-7">
       {/* Confirmation Banner */}
-      <section className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-slate-800">
+      <section className="bg-gradient-to-b from-white to-mist rounded-3xl p-6 sm:p-8 border border-line">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <div className="flex items-center gap-2 text-xs font-medium text-amber-400">
+            <div className="flex items-center gap-2 text-xs font-semibold text-brand">
               <CheckCircle2 className="w-4 h-4" />
               <span>
                 {t.confirmation.orderConfirmedMeta(order.orderRef, formatMYR(totalPaid))}
               </span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               {t.confirmation.heroTitle}
             </h1>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-soft">
               {t.confirmation.heroBody(order.contact.fullName, channelLabel, order.contact.phone)}
             </p>
           </div>
 
-          <div className="shrink-0 p-4 rounded-xl bg-slate-800/90 border border-amber-500/40 max-w-xs">
+          <div className="shrink-0 p-4 rounded-2xl bg-white border border-brand-line max-w-xs">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-amber-500/15 text-amber-400 shrink-0">
+              <div className="p-2 rounded-xl bg-brand-soft text-brand shrink-0">
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] font-mono font-semibold text-amber-400 tracking-wide">
+                <p className="text-[10px] font-bold uppercase text-brand tracking-wide">
                   {t.confirmation.stampTitle}
                 </p>
-                <p className="text-xs font-semibold text-white">{t.confirmation.stampFirm}</p>
-                <p className="text-[11px] text-slate-400">{t.confirmation.stampSub}</p>
+                <p className="font-display text-xs font-semibold text-ink">{t.confirmation.stampFirm}</p>
+                <p className="text-[11px] text-muted">{t.confirmation.stampSub}</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="no-print mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3">
+        <div className="no-print mt-6 pt-5 border-t border-line flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handlePrintGuidePDF}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 font-display text-sm font-semibold text-white bg-cta hover:bg-cta-hover rounded-full transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>{t.confirmation.downloadPdfCta}</span>
@@ -167,22 +167,22 @@ export function CompletionView({
           <button
             type="button"
             onClick={handleDownloadBrief}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-800 border border-slate-700 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 font-display text-sm font-semibold text-deep bg-white border-[1.5px] border-deep hover:bg-brand-soft rounded-full transition-colors cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-amber-400" />
+            <Printer className="w-4 h-4 text-brand" />
             <span>{t.confirmation.saveHtmlCta}</span>
           </button>
           <button
             type="button"
             onClick={onCustomizeAgain}
-            className="px-3 py-2 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+            className="px-3 py-2 text-xs font-semibold text-ink-soft hover:text-ink cursor-pointer"
           >
             {t.confirmation.modifyAddOnsCta}
           </button>
           <button
             type="button"
             onClick={onStartNew}
-            className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white cursor-pointer"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{t.confirmation.backHomeCta}</span>
@@ -190,26 +190,26 @@ export function CompletionView({
         </div>
 
         {downloadNotice && (
-          <p className="no-print mt-3 text-xs text-amber-300 font-medium">{downloadNotice}</p>
+          <p className="no-print mt-3 text-xs text-brand font-medium">{downloadNotice}</p>
         )}
       </section>
 
       {/* Compact 4-Step Visual Progress Strip */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-6">
-        <h2 className="text-sm font-bold text-slate-900 mb-4">{t.confirmation.timelineTitle}</h2>
+      <section className="bg-white border border-line rounded-3xl p-6">
+        <h2 className="font-display text-sm font-bold text-ink mb-4">{t.confirmation.timelineTitle}</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {t.confirmation.timeline.map((item, idx) => (
             <div key={item.step} className="flex items-start gap-3">
               <span
-                className={`w-7 h-7 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
-                  idx === 0 ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-600'
+                className={`w-7 h-7 rounded-full tabular-nums text-xs font-bold flex items-center justify-center shrink-0 ${
+                  idx === 0 ? 'bg-deep text-white' : 'bg-mist text-ink-soft'
                 }`}
               >
                 {idx === 0 ? <Check className="w-3.5 h-3.5" /> : item.step}
               </span>
               <div>
-                <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                <p className="text-[11px] text-amber-700 mt-0.5">{item.time}</p>
+                <p className="font-display text-xs font-bold text-ink">{item.title}</p>
+                <p className="text-[11px] font-semibold text-brand mt-0.5">{item.time}</p>
               </div>
             </div>
           ))}
@@ -218,12 +218,12 @@ export function CompletionView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* Left: Compact Signing Checklist */}
-        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <section className="lg:col-span-7 bg-white border border-line rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="font-display text-base font-bold text-ink">
               {t.confirmation.checklistTitle}
             </h2>
-            <span className="no-print text-xs font-mono font-semibold tabular-nums text-slate-500">
+            <span className="no-print text-xs font-semibold tabular-nums text-muted">
               {t.confirmation.checklistProgress(
                 checkedSteps.length,
                 t.confirmation.checklistSteps.length
@@ -247,17 +247,17 @@ export function CompletionView({
                       toggleStep(step.id);
                     }
                   }}
-                  className={`p-3.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-3 ${
+                  className={`p-3.5 rounded-2xl border transition-colors cursor-pointer flex items-start gap-3 ${
                     checked
-                      ? 'bg-slate-50 border-slate-200'
-                      : 'bg-white border-slate-200 hover:border-slate-400'
+                      ? 'bg-canvas border-line'
+                      : 'bg-white border-line hover:border-line-strong'
                   }`}
                 >
                   <span
                     className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border ${
                       checked
-                        ? 'bg-slate-900 border-slate-900 text-amber-400'
-                        : 'bg-white border-slate-300'
+                        ? 'bg-brand border-brand text-white'
+                        : 'bg-white border-line-strong'
                     }`}
                   >
                     {checked && <Check className="w-3 h-3" />}
@@ -265,12 +265,12 @@ export function CompletionView({
                   <div>
                     <p
                       className={`text-sm font-semibold ${
-                        checked ? 'text-slate-400 line-through' : 'text-slate-900'
+                        checked ? 'text-muted line-through' : 'text-ink'
                       }`}
                     >
                       {index + 1}. {step.title}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">{step.desc}</p>
+                    <p className="text-xs text-ink-soft mt-0.5">{step.desc}</p>
                   </div>
                 </div>
               );
@@ -280,92 +280,92 @@ export function CompletionView({
 
         {/* Right: Specialist + Vault + Witness Check */}
         <div className="lg:col-span-5 space-y-5">
-          <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <section className="bg-white border border-line rounded-3xl p-5 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-slate-900 text-amber-400 shrink-0">
+              <div className="p-2.5 rounded-2xl bg-brand-soft text-brand shrink-0">
                 <UserCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-amber-700">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-brand">
                   {t.confirmation.specialistEyebrow}
                 </p>
-                <h3 className="text-sm font-bold text-slate-900">Rachelle Ng, RFP</h3>
-                <p className="text-xs text-slate-500">{t.confirmation.specialistRole}</p>
+                <h3 className="font-display text-sm font-bold text-ink">Rachelle Ng, RFP</h3>
+                <p className="text-xs text-ink-soft">{t.confirmation.specialistRole}</p>
               </div>
             </div>
-            <div className="pt-2.5 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+            <div className="pt-2.5 border-t border-line flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
               <span className="inline-flex items-center gap-1.5">
-                <MessageCircle className="w-3.5 h-3.5 text-amber-600" />
+                <MessageCircle className="w-3.5 h-3.5 text-brand" />
                 <strong>{channelLabel}</strong>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-amber-600" />
+                <Clock className="w-3.5 h-3.5 text-brand" />
                 <span>{localizedTimeSlot}</span>
               </span>
             </div>
           </section>
 
           {hasDigitalVault && (
-            <section className="bg-slate-900 text-white rounded-2xl p-5 space-y-1.5">
-              <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold">
+            <section className="bg-brand-soft border border-brand-line rounded-3xl p-5 space-y-1.5">
+              <div className="flex items-center gap-2 text-brand text-xs font-bold">
                 <LockKeyhole className="w-4 h-4" />
                 <span>{t.confirmation.vaultEyebrow}</span>
               </div>
-              <p className="text-xs text-slate-300">{t.confirmation.vaultBody}</p>
+              <p className="text-xs text-ink-soft">{t.confirmation.vaultBody}</p>
             </section>
           )}
 
-          <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-2.5">
-            <h3 className="text-xs font-bold text-slate-500">{t.confirmation.purchasedTitle}</h3>
-            <div className="divide-y divide-slate-100 text-xs">
+          <section className="bg-white border border-line rounded-3xl p-5 space-y-2.5">
+            <h3 className="text-xs font-bold text-muted">{t.confirmation.purchasedTitle}</h3>
+            <div className="divide-y divide-line text-xs">
               <div className="py-2 flex items-center justify-between">
-                <span className="font-semibold text-slate-900">{planName}</span>
-                <span className="font-mono tabular-nums">{formatMYR(plan.price)}</span>
+                <span className="font-semibold text-ink">{planName}</span>
+                <span className="tabular-nums">{formatMYR(plan.price)}</span>
               </div>
               {activeAddOns.map((addon) => (
                 <div key={addon.id} className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-slate-600 truncate">
+                  <span className="text-ink-soft truncate">
                     {t.addonsCatalog[addon.id]?.title ?? addon.title}
                   </span>
-                  <span className="font-mono tabular-nums text-amber-700 shrink-0">
+                  <span className="tabular-nums text-ink shrink-0">
                     {addon.price === 0 ? t.common.free : `+ ${formatMYR(addon.price)}`}
                   </span>
                 </div>
               ))}
-              <div className="pt-2.5 flex items-center justify-between font-bold text-sm text-slate-900">
+              <div className="pt-2.5 flex items-center justify-between font-bold text-sm text-ink">
                 <span>{t.confirmation.totalPaidLabel}</span>
-                <span className="font-mono tabular-nums">{formatMYR(totalPaid)}</span>
+                <span className="font-display tabular-nums text-brand">{formatMYR(totalPaid)}</span>
               </div>
             </div>
           </section>
 
-          <section className="no-print bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900">{t.confirmation.verifierTitle}</h3>
+          <section className="no-print bg-white border border-line rounded-3xl p-5 space-y-3">
+            <h3 className="font-display text-sm font-bold text-ink">{t.confirmation.verifierTitle}</h3>
             <div className="space-y-2">
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-700">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-ink-soft">
                 <input
                   type="checkbox"
                   checked={witnessAgeOk}
                   onChange={(e) => setWitnessAgeOk(e.target.checked)}
-                  className="w-4 h-4 accent-slate-900 rounded"
+                  className="w-4 h-4 accent-brand rounded"
                 />
                 <span>{t.confirmation.checkAge}</span>
               </label>
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-700">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-ink-soft">
                 <input
                   type="checkbox"
                   checked={witnessNotBeneficiary}
                   onChange={(e) => setWitnessNotBeneficiary(e.target.checked)}
-                  className="w-4 h-4 accent-slate-900 rounded"
+                  className="w-4 h-4 accent-brand rounded"
                 />
                 <span>{t.confirmation.checkNotBen}</span>
               </label>
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-700">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-ink-soft">
                 <input
                   type="checkbox"
                   checked={witnessNotSpouse}
                   onChange={(e) => setWitnessNotSpouse(e.target.checked)}
-                  className="w-4 h-4 accent-slate-900 rounded"
+                  className="w-4 h-4 accent-brand rounded"
                 />
                 <span>{t.confirmation.checkNotSpouse}</span>
               </label>

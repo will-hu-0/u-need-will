@@ -5,6 +5,7 @@ import { CompletionView } from './components/CompletionView';
 import { Header } from './components/Header';
 import { LandingView } from './components/LandingView';
 import { QuizModal } from './components/QuizModal';
+import { SiteFooter } from './components/SiteFooter';
 import { ADD_ONS, PLANS, createInitialOrderState } from './data/malaysianDefaults';
 import { LocaleProvider } from './i18n/LocaleContext';
 import type { AppView, EstateTrack, OrderState, PlanId } from './types/will';
@@ -76,7 +77,7 @@ function UneedwillApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Header
         view={view}
         runningTotal={runningTotal}
@@ -145,6 +146,8 @@ function UneedwillApp() {
           }}
         />
       )}
+
+      <SiteFooter />
 
       <QuizModal
         isOpen={isQuizOpen}

@@ -70,11 +70,11 @@ export function CheckoutView({
   const renderChannelIcon = (id: ConsultationChannel) => {
     switch (id) {
       case 'whatsapp':
-        return <MessageCircle className="w-4 h-4 text-amber-600 shrink-0" />;
+        return <MessageCircle className="w-4 h-4 text-brand shrink-0" />;
       case 'video':
-        return <Video className="w-4 h-4 text-slate-700 shrink-0" />;
+        return <Video className="w-4 h-4 text-ink shrink-0" />;
       case 'phone':
-        return <Phone className="w-4 h-4 text-slate-700 shrink-0" />;
+        return <Phone className="w-4 h-4 text-ink shrink-0" />;
     }
   };
 
@@ -84,28 +84,28 @@ export function CheckoutView({
         <button
           type="button"
           onClick={onBackToAddOns}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-ink transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t.checkout.backToAddOns}</span>
         </button>
-        <span className="text-xs font-mono text-slate-400">{order.orderRef}</span>
+        <span className="text-xs tabular-nums text-muted">{order.orderRef}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
           {/* Contact Details */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-5">
+          <section className="bg-white border border-line rounded-3xl p-6 sm:p-7 space-y-5">
             <div>
-              <h1 className="font-serif text-2xl font-semibold text-slate-900">
+              <h1 className="font-display text-2xl font-bold text-ink">
                 {t.checkout.contactTitle}
               </h1>
-              <p className="text-sm text-slate-500 mt-1">{t.checkout.contactSubtitle}</p>
+              <p className="text-sm text-ink-soft mt-1">{t.checkout.contactSubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelFullName}
                 </label>
                 <input
@@ -118,12 +118,12 @@ export function CheckoutView({
                     }))
                   }
                   placeholder={t.checkout.placeholderFullName}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:border-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand-soft"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelPhone}
                 </label>
                 <input
@@ -136,12 +136,12 @@ export function CheckoutView({
                     }))
                   }
                   placeholder="+60 12-384 9102"
-                  className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:border-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm tabular-nums rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand-soft"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelEmail}
                 </label>
                 <input
@@ -154,12 +154,12 @@ export function CheckoutView({
                     }))
                   }
                   placeholder="name@domain.com.my"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:border-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand-soft"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelState}
                 </label>
                 <select
@@ -170,7 +170,7 @@ export function CheckoutView({
                       contact: { ...prev.contact, state: e.target.value },
                     }))
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong bg-white text-ink focus:outline-none focus:border-brand"
                 >
                   {MALAYSIAN_STATES.map((st) => (
                     <option key={st} value={st}>
@@ -181,7 +181,7 @@ export function CheckoutView({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelTimeSlot}
                 </label>
                 <select
@@ -192,7 +192,7 @@ export function CheckoutView({
                       contact: { ...prev.contact, preferredTimeSlot: e.target.value },
                     }))
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong bg-white text-ink focus:outline-none focus:border-brand"
                 >
                   {TIME_SLOTS.map((slotKey, idx) => (
                     <option key={slotKey} value={slotKey}>
@@ -204,7 +204,7 @@ export function CheckoutView({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">
+              <label className="block text-xs font-semibold text-ink-soft mb-2">
                 {t.checkout.labelChannel}
               </label>
               <div className="grid grid-cols-3 gap-2.5">
@@ -221,19 +221,19 @@ export function CheckoutView({
                           contact: { ...prev.contact, preferredChannel: chId },
                         }))
                       }
-                      className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                      className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                          : 'border-slate-200 hover:border-slate-400'
+                          ? 'border-brand bg-brand-soft ring-1 ring-brand'
+                          : 'border-line hover:border-line-strong'
                       }`}
                     >
                       <div className="flex items-center gap-1.5">
                         {renderChannelIcon(chId)}
-                        <span className="text-xs font-semibold text-slate-900 truncate">
+                        <span className="font-display text-xs font-semibold text-ink truncate">
                           {chCopy.label}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1 hidden sm:block">
+                      <p className="text-[11px] text-muted mt-1 hidden sm:block">
                         {chCopy.desc}
                       </p>
                     </button>
@@ -243,7 +243,7 @@ export function CheckoutView({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                 {t.checkout.labelQuickNotes}
               </label>
               <input
@@ -256,14 +256,14 @@ export function CheckoutView({
                   }))
                 }
                 placeholder={t.checkout.placeholderQuickNotes}
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-900"
+                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand"
               />
             </div>
           </section>
 
           {/* Payment */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-4">
-            <h2 className="font-serif text-xl font-semibold text-slate-900">
+          <section className="bg-white border border-line rounded-3xl p-6 sm:p-7 space-y-4">
+            <h2 className="font-display text-xl font-bold text-ink">
               {t.checkout.paymentTitle}
             </h2>
 
@@ -278,16 +278,16 @@ export function CheckoutView({
                 }
                 className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-colors cursor-pointer ${
                   order.payment.method === 'fpx'
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                    : 'border-slate-200 hover:border-slate-400'
+                    ? 'border-brand bg-brand-soft ring-1 ring-brand'
+                    : 'border-line hover:border-line-strong'
                 }`}
               >
-                <Building className="w-4 h-4 text-slate-900 shrink-0" />
+                <Building className="w-4 h-4 text-ink shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-900 truncate">
+                  <p className="font-display text-sm font-semibold text-ink truncate">
                     {t.checkout.methodFpxTitle}
                   </p>
-                  <p className="text-[11px] text-slate-500 truncate">{t.checkout.methodFpxSub}</p>
+                  <p className="text-[11px] text-muted truncate">{t.checkout.methodFpxSub}</p>
                 </div>
               </button>
 
@@ -301,23 +301,23 @@ export function CheckoutView({
                 }
                 className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-colors cursor-pointer ${
                   order.payment.method === 'card'
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                    : 'border-slate-200 hover:border-slate-400'
+                    ? 'border-brand bg-brand-soft ring-1 ring-brand'
+                    : 'border-line hover:border-line-strong'
                 }`}
               >
-                <CreditCard className="w-4 h-4 text-slate-900 shrink-0" />
+                <CreditCard className="w-4 h-4 text-ink shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-900 truncate">
+                  <p className="font-display text-sm font-semibold text-ink truncate">
                     {t.checkout.methodCardTitle}
                   </p>
-                  <p className="text-[11px] text-slate-500 truncate">{t.checkout.methodCardSub}</p>
+                  <p className="text-[11px] text-muted truncate">{t.checkout.methodCardSub}</p>
                 </div>
               </button>
             </div>
 
             {order.payment.method === 'fpx' ? (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-ink-soft mb-1.5">
                   {t.checkout.labelFpxBank}
                 </label>
                 <select
@@ -328,7 +328,7 @@ export function CheckoutView({
                       payment: { ...prev.payment, fpxBank: e.target.value },
                     }))
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong bg-white text-ink focus:outline-none focus:border-brand"
                 >
                   {FPX_BANKS.map((bank) => (
                     <option key={bank} value={bank}>
@@ -340,7 +340,7 @@ export function CheckoutView({
             ) : (
               <div className="grid grid-cols-2 gap-3.5">
                 <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink-soft mb-1">
                     {t.checkout.labelCardHolder}
                   </label>
                   <input
@@ -352,11 +352,11 @@ export function CheckoutView({
                         payment: { ...prev.payment, cardHolder: e.target.value },
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink-soft mb-1">
                     {t.checkout.labelCardNumber}
                   </label>
                   <input
@@ -368,11 +368,11 @@ export function CheckoutView({
                         payment: { ...prev.payment, cardNumber: e.target.value },
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-xl border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2.5 text-sm tabular-nums rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink-soft mb-1">
                     {t.checkout.labelExpiry}
                   </label>
                   <input
@@ -384,11 +384,11 @@ export function CheckoutView({
                         payment: { ...prev.payment, cardExpiry: e.target.value },
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-xl border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2.5 text-sm tabular-nums rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink-soft mb-1">
                     {t.checkout.labelCvv}
                   </label>
                   <input
@@ -400,7 +400,7 @@ export function CheckoutView({
                         payment: { ...prev.payment, cardCvv: e.target.value },
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-xl border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2.5 text-sm tabular-nums rounded-xl border border-line-strong text-ink focus:outline-none focus:border-brand"
                   />
                 </div>
               </div>
@@ -409,16 +409,18 @@ export function CheckoutView({
         </div>
 
         {/* Sticky Summary */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-slate-900 text-white rounded-2xl p-6 sm:p-7 space-y-5">
-          <div className="pb-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white border border-line rounded-3xl overflow-hidden p-6 sm:p-7 space-y-5">
+          <div className="-mx-6 -mt-6 sm:-mx-7 sm:-mt-7 px-6 pt-6 sm:px-7 sm:pt-7 pb-5 bg-brand-soft flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-amber-400">{t.checkout.summaryEyebrow}</p>
-              <h2 className="text-lg font-bold mt-0.5">{planName}</h2>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand">
+                {t.checkout.summaryEyebrow}
+              </p>
+              <h2 className="font-display text-xl font-bold text-ink mt-0.5">{planName}</h2>
             </div>
             <button
               type="button"
               onClick={onBackToAddOns}
-              className="text-xs text-amber-400 hover:text-amber-300 underline underline-offset-4 cursor-pointer"
+              className="text-xs font-semibold text-brand hover:text-brand-hover underline underline-offset-4 cursor-pointer"
             >
               {t.checkout.editAddOns}
             </button>
@@ -427,25 +429,25 @@ export function CheckoutView({
           <div className="space-y-3 text-sm">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="font-semibold text-white">{planName}</p>
-                <p className="text-xs text-slate-400">{t.checkout.baseLineSub}</p>
+                <p className="font-semibold text-ink">{planName}</p>
+                <p className="text-xs text-muted">{t.checkout.baseLineSub}</p>
               </div>
-              <span className="font-mono font-semibold tabular-nums text-white whitespace-nowrap">
+              <span className="font-display font-semibold tabular-nums text-ink whitespace-nowrap">
                 {formatMYR(plan.price)}
               </span>
             </div>
 
             {activeAddOns.length > 0 && (
-              <div className="pt-3 border-t border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-dashed border-line space-y-2">
                 {activeAddOns.map((addon) => (
                   <div key={addon.id} className="flex items-center justify-between gap-4 text-xs">
-                    <span className="text-slate-300 flex items-center gap-2 min-w-0">
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="text-ink-soft flex items-center gap-2 min-w-0">
+                      <Check className="w-3.5 h-3.5 text-brand shrink-0" />
                       <span className="truncate">
                         {t.addonsCatalog[addon.id]?.title ?? addon.title}
                       </span>
                     </span>
-                    <span className="font-mono tabular-nums text-slate-200 whitespace-nowrap">
+                    <span className="tabular-nums text-ink whitespace-nowrap">
                       {addon.price === 0 ? t.common.free : `+ ${formatMYR(addon.price)}`}
                     </span>
                   </div>
@@ -454,16 +456,16 @@ export function CheckoutView({
             )}
           </div>
 
-          <div className="pt-4 border-t border-slate-700 flex items-baseline justify-between">
+          <div className="pt-4 border-t border-line flex items-baseline justify-between">
             <div>
-              <p className="text-xs text-slate-400">{t.checkout.totalPayable}</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-xs text-ink-soft">{t.checkout.totalPayable}</p>
+              <p className="text-[11px] text-muted mt-0.5">
                 {order.payment.method === 'fpx'
                   ? t.checkout.viaFpx(order.payment.fpxBank)
                   : t.checkout.viaCard}
               </p>
             </div>
-            <p className="text-3xl font-bold font-mono tabular-nums text-amber-400">
+            <p className="font-display text-3xl font-bold tabular-nums text-brand">
               {formatMYR(grandTotal)}
             </p>
           </div>
@@ -472,7 +474,7 @@ export function CheckoutView({
             type="button"
             onClick={handleSimulatedPay}
             disabled={isProcessing || !isContactValid}
-            className="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full py-3.5 px-5 rounded-full bg-cta hover:bg-cta-hover text-white font-display font-semibold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {isProcessing ? (
               <>
@@ -488,11 +490,11 @@ export function CheckoutView({
           </button>
 
           {!isContactValid && (
-            <p className="text-xs text-amber-300">{t.checkout.validationWarning}</p>
+            <p className="text-xs font-medium text-brand">{t.checkout.validationWarning}</p>
           )}
 
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-muted">
+            <ShieldCheck className="w-4 h-4 text-brand shrink-0" />
             <span>{t.checkout.reassurance}</span>
           </div>
         </aside>

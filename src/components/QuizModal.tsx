@@ -17,6 +17,9 @@ interface QuizAnswers {
   needsTrustOrVault: boolean | null;
 }
 
+const ANSWER_CLASS =
+  'w-full text-left p-4 rounded-2xl border border-line hover:border-brand hover:bg-brand-soft transition-colors cursor-pointer';
+
 export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: QuizModalProps) {
   const { t } = useLocale();
   const [step, setStep] = useState<number>(0);
@@ -94,18 +97,18 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quiz-modal-title"
     >
-      <div className="w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div className="w-full max-w-lg bg-white rounded-3xl border border-line shadow-2xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-amber-700">
+            <p className="text-xs font-bold uppercase tracking-wide text-brand">
               {step < 3 ? t.quiz.questionProgress(step + 1, 3) : t.quiz.resultEyebrow}
             </p>
-            <h2 id="quiz-modal-title" className="text-base font-bold text-slate-900">
+            <h2 id="quiz-modal-title" className="font-display text-base font-bold text-ink">
               {t.quiz.modalTitle}
             </h2>
           </div>
@@ -113,15 +116,15 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
             type="button"
             onClick={onClose}
             aria-label="Close quiz modal"
-            className="p-2 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 text-muted hover:text-ink rounded-full hover:bg-mist transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="h-1 bg-slate-100 w-full">
+        <div className="h-1 bg-mist w-full">
           <div
-            className="h-full bg-amber-500 transition-all duration-200"
+            className="h-full bg-brand transition-all duration-200"
             style={{ width: `${((step + 1) / 4) * 100}%` }}
           />
         </div>
@@ -129,7 +132,7 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
         <div className="p-6">
           {step === 0 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900">{t.quiz.q1Title}</h3>
+              <h3 className="font-display text-lg font-bold text-ink">{t.quiz.q1Title}</h3>
               <div className="space-y-2.5">
                 <button
                   type="button"
@@ -137,10 +140,10 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, hasMinors: true }));
                     setStep(1);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q1YesTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q1YesSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q1YesTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q1YesSub}</p>
                 </button>
                 <button
                   type="button"
@@ -148,10 +151,10 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, hasMinors: false }));
                     setStep(1);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q1NoTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q1NoSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q1NoTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q1NoSub}</p>
                 </button>
               </div>
             </div>
@@ -159,7 +162,7 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
 
           {step === 1 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900">{t.quiz.q2Title}</h3>
+              <h3 className="font-display text-lg font-bold text-ink">{t.quiz.q2Title}</h3>
               <div className="space-y-2.5">
                 <button
                   type="button"
@@ -167,10 +170,10 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, assetComplexity: 'basic' }));
                     setStep(2);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q2BasicTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q2BasicSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q2BasicTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q2BasicSub}</p>
                 </button>
                 <button
                   type="button"
@@ -178,10 +181,10 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, assetComplexity: 'property' }));
                     setStep(2);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q2PropTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q2PropSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q2PropTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q2PropSub}</p>
                 </button>
                 <button
                   type="button"
@@ -189,16 +192,16 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, assetComplexity: 'sdn_bhd' }));
                     setStep(2);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q2SdnTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q2SdnSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q2SdnTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q2SdnSub}</p>
                 </button>
               </div>
               <button
                 type="button"
                 onClick={() => setStep(0)}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                className="text-xs font-medium text-ink-soft hover:text-ink cursor-pointer"
               >
                 {t.quiz.back}
               </button>
@@ -207,7 +210,7 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
 
           {step === 2 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900">{t.quiz.q3Title}</h3>
+              <h3 className="font-display text-lg font-bold text-ink">{t.quiz.q3Title}</h3>
               <div className="space-y-2.5">
                 <button
                   type="button"
@@ -215,10 +218,10 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, needsTrustOrVault: true }));
                     setStep(3);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q3YesTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q3YesSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q3YesTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q3YesSub}</p>
                 </button>
                 <button
                   type="button"
@@ -226,16 +229,16 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     setAnswers((a) => ({ ...a, needsTrustOrVault: false }));
                     setStep(3);
                   }}
-                  className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className={ANSWER_CLASS}
                 >
-                  <p className="text-sm font-semibold text-slate-900">{t.quiz.q3NoTitle}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{t.quiz.q3NoSub}</p>
+                  <p className="text-sm font-semibold text-ink">{t.quiz.q3NoTitle}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.quiz.q3NoSub}</p>
                 </button>
               </div>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                className="text-xs font-medium text-ink-soft hover:text-ink cursor-pointer"
               >
                 {t.quiz.back}
               </button>
@@ -244,32 +247,32 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
 
           {step === 3 && recommendedPlanObj && localizedRecPlan && recommendation && (
             <div className="space-y-5">
-              <div className="p-5 rounded-xl bg-slate-900 text-white flex items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-brand-soft border border-brand-line flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-amber-400">
+                  <p className="text-xs font-bold uppercase tracking-wide text-brand">
                     {t.quiz.recommendedBaseLabel}
                   </p>
-                  <h3 className="text-xl font-bold mt-0.5">
+                  <h3 className="font-display text-xl font-bold text-ink mt-0.5">
                     {isIslamic ? localizedRecPlan.islamicName : localizedRecPlan.name}
                   </h3>
                 </div>
-                <p className="text-2xl font-bold font-mono tabular-nums text-white">
+                <p className="font-display text-2xl font-bold tabular-nums text-brand">
                   {formatMYR(recommendedPlanObj.price)}
                 </p>
               </div>
 
               <div className="space-y-2">
                 {recommendation.reasons.map((reason) => (
-                  <div key={reason} className="flex items-center gap-2 text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div key={reason} className="flex items-center gap-2 text-sm text-ink-soft">
+                    <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
                     <span>{reason}</span>
                   </div>
                 ))}
               </div>
 
               {recommendation.suggestedAddOns.length > 0 && (
-                <p className="text-xs text-slate-500 bg-slate-50 px-3.5 py-2.5 rounded-lg border border-slate-200">
-                  <strong className="text-slate-700">{t.quiz.popularPairings}</strong>{' '}
+                <p className="text-xs text-ink-soft bg-canvas px-3.5 py-2.5 rounded-xl border border-line">
+                  <strong className="text-ink">{t.quiz.popularPairings}</strong>{' '}
                   {recommendation.suggestedAddOns
                     .map((id) => t.addonsCatalog[id]?.title)
                     .filter(Boolean)
@@ -281,7 +284,7 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>{t.quiz.retakeQuiz}</span>
@@ -295,7 +298,7 @@ export function QuizModal({ isOpen, track, onClose, onRecommendAndSelect }: Quiz
                     );
                     onClose();
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 font-display text-sm font-semibold text-white bg-cta rounded-full hover:bg-cta-hover transition-colors cursor-pointer"
                 >
                   <span>{t.quiz.customizeCta}</span>
                   <ArrowRight className="w-4 h-4" />
